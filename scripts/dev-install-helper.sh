@@ -1,10 +1,13 @@
 #!/bin/bash
-# Development only: installs the helper without an Apple Developer account.
-# It trusts one exact app build, so run it again after each app build.
+# Development and preview builds: installs the helper without an Apple
+# Developer account.
+# It trusts one exact app build, so run it again after each build or update.
+#   install-helper.sh [path to VpnST.app]
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP="${1:-$ROOT/target/debug/bundle/macos/VpnST.app}"
-[ -d "$APP" ] || { echo "Build the app first: scripts/build-macos.sh dev" >&2; exit 1; }
+[ -n "${1:-}" ] || [ -d "$APP" ] || APP=/Applications/VpnST.app
+[ -d "$APP" ] || { echo "VpnST.app was not found. Move it to Applications, or build it with scripts/build-macos.sh dev" >&2; exit 1; }
 [ "$(id -u)" = 0 ] || exec sudo "$0" "$APP"
 
 BASE=/Library/PrivilegedHelperTools/VpnST
@@ -16,6 +19,8 @@ launchctl bootout system/com.vpnst.helper 2>/dev/null && sleep 1 || true
 install -d -o root -g wheel -m 755 /Library/PrivilegedHelperTools "$BASE" "$BASE/source"
 for f in vpnst-helper openvpn dns-updown; do
   install -o root -g wheel -m 755 "$APP/Contents/MacOS/$f" "$BASE/source/$f"
+  # You allowed these files by running this script with your password.
+  xattr -d com.apple.quarantine "$BASE/source/$f" 2>/dev/null || true
 done
 REQ="$(mktemp)"; echo "identifier \"com.vpnst.app\" and cdhash H\"$HASH\"" > "$REQ"
 install -o root -g wheel -m 644 "$REQ" "$BASE/dev-client-requirement"; rm -f "$REQ"

@@ -1,6 +1,7 @@
 #!/bin/bash
 # Builds VpnST.app.
 #   scripts/build-macos.sh dev      ad-hoc signed, for this Mac only
+#   scripts/build-macos.sh preview  like dev, but optimized, for test downloads
 #   scripts/build-macos.sh release  needs VPNST_SIGN_IDENTITY and VPNST_TEAM_ID
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
@@ -10,10 +11,13 @@ TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
 IDENTITY="${VPNST_SIGN_IDENTITY:--}"; STAMP=()
 case "$MODE" in
   dev)     OUT=target/debug;   CARGO=(); TAURI=(--debug); HELPER_FEATURES=(--features dev); APP_FEATURES=(--features dev) ;;
+  preview) OUT=target/release; CARGO=(--release); TAURI=(); HELPER_FEATURES=(--features dev); APP_FEATURES=(--features dev)
+           # Keeps the folder names of this Mac out of the download.
+           export RUSTFLAGS="--remap-path-prefix=$HOME/.cargo=/cargo --remap-path-prefix=$ROOT=/vpnst --remap-path-prefix=$HOME=/home" ;;
   release) OUT=target/release; CARGO=(--release); TAURI=(); HELPER_FEATURES=(); APP_FEATURES=()
            : "${VPNST_SIGN_IDENTITY:?Set your Developer ID Application identity}" "${VPNST_TEAM_ID:?Set your Apple Team ID}"
            export VPNST_TEAM_ID; STAMP=(--timestamp) ;;
-  *) echo "Use: $0 [dev|release]" >&2; exit 2 ;;
+  *) echo "Use: $0 [dev|preview|release]" >&2; exit 2 ;;
 esac
 sign() { codesign --force --options runtime ${STAMP[@]+"${STAMP[@]}"} --sign "$IDENTITY" "$@"; }
 

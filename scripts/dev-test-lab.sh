@@ -5,7 +5,7 @@
 #   scripts/dev-test-lab.sh start | stop
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; LAB="/tmp/vpnst-lab-$(id -u)"
-APP="$ROOT/target/debug/bundle/macos/VpnST.app/Contents/MacOS"
+APP="${VPNST_LAB_APP:-$ROOT/target/debug/bundle/macos/VpnST.app}/Contents/MacOS"
 DOMAIN="gui/$(id -u)"; PORT=21194
 
 stop() {

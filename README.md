@@ -2,7 +2,7 @@
 
 A desktop VPN client for macOS that uses the official OpenVPN 2.x program. Import an `.ovpn` file, click Connect, and you are on the VPN. No accounts, no analytics.
 
-> **Early development version.** Do not rely on it for privacy yet. It does not block IPv6 or DNS leaks, and it has no kill switch. There is no ready-made download: you build it yourself. Windows is planned but does not work yet.
+> **Early development version.** Do not rely on it for privacy yet. It does not block IPv6 or DNS leaks, and it has no kill switch. Windows is planned but does not work yet.
 
 ## What works
 
@@ -10,6 +10,10 @@ A desktop VPN client for macOS that uses the official OpenVPN 2.x program. Impor
 - Certificate, username and password, and one-time code logins
 - VPN address, server, connection time and speed
 - A connection log with passwords removed
+
+## Download the test version
+
+Test versions for Macs with Apple silicon are on the [Releases page](https://github.com/tuotem/VpnST/releases). They are not signed by an Apple developer account, so macOS warns you when you open them. Each download has a `README.txt` with the install steps.
 
 ## Build and run
 

@@ -71,7 +71,7 @@ pub fn missing_state() -> HelperState {
 
 #[cfg(feature = "dev")]
 pub fn install() -> Result<(), String> {
-    Err("Development build: run scripts/dev-install-helper.sh in a terminal".into())
+    Err("This is a test build. Run install-helper.sh from the download in Terminal, or scripts/dev-install-helper.sh if you built VpnST yourself".into())
 }
 
 #[cfg(not(feature = "dev"))]
