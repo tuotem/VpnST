@@ -1,0 +1,8 @@
+target/
+node_modules/
+dist/
+third_party/openvpn/build/
+third_party/openvpn/cache/
+apps/desktop/src-tauri/gen/
+apps/desktop/src-tauri/binaries/
+.DS_Store

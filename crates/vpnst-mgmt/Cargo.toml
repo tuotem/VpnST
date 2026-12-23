@@ -1,0 +1,10 @@
+[package]
+name = "vpnst-mgmt"
+version.workspace = true
+edition.workspace = true
+license = "GPL-2.0-only"
+
+[dependencies]
+base64.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true

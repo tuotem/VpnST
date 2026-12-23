@@ -1,0 +1,36 @@
+[package]
+name = "vpnst-app"
+version.workspace = true
+edition.workspace = true
+license = "GPL-2.0-only"
+
+[features]
+# Development only: works with the helper from scripts/dev-install-helper.sh.
+dev = []
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+zeroize.workspace = true
+uuid = { version = "1", features = ["v4"] }
+vpnst-ipc.workspace = true
+vpnst-profile.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-service-management = "0.3"
+objc2-foundation = "0.3"
+objc2 = "0.6"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lib]
+name = "vpnst_app"
