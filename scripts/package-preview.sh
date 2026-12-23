@@ -29,8 +29,9 @@ for f in "$P"/VpnST.app/Contents/MacOS/*; do
 done
 codesign --verify --strict --deep "$P/VpnST.app"
 
-rm -f "$OUT/$NAME.zip" "$OUT/third-party-sources.tar" "$OUT/SHA256SUMS.txt"
+rm -f "$OUT/$NAME.zip" "$OUT/$NAME.dmg" "$OUT/third-party-sources.tar" "$OUT/SHA256SUMS.txt"
 ditto -c -k --keepParent --norsrc "$P" "$OUT/$NAME.zip"
+scripts/make-dmg.sh "$P" "$OUT/$NAME.dmg"
 # The GPL asks for the exact source of the bundled programs.
 tar -cf "$OUT/third-party-sources.tar" -C "$SRC/third_party/openvpn" build-macos.sh versions.sh cache
-( cd "$OUT" && shasum -a 256 "$NAME.zip" third-party-sources.tar > SHA256SUMS.txt && cat SHA256SUMS.txt )
+( cd "$OUT" && shasum -a 256 "$NAME.dmg" "$NAME.zip" third-party-sources.tar > SHA256SUMS.txt && cat SHA256SUMS.txt )
